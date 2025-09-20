@@ -1,9 +1,21 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 
-const App = () => (
-  <div>
-    <p>This is a video overlay.</p>
-  </div>
-);
+const App = () => {
+  const [data, setData] = useState(null);
+
+  useEffect(() => {
+    iina.onMessage('stashInfo', setData);
+  });
+
+  return (
+    <div class="overlay">
+      {data ? <div class="inner">
+        <h1>{data.title}</h1>
+        <h2>{data.date}</h2>
+        <img src={data.paths.screenshot} />
+      </div> : 'loading...'}
+    </div>
+  );
+};
 
 export default App;
