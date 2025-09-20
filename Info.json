@@ -9,6 +9,7 @@
     "url": "https://github.com/drakenstar/iina-stash-overlay"
   },
   "entry": "dist/index.js",
+  "preferencesPage": "dist/ui/preferences.html",
   "permissions": [
     "show-osd",
     "show-alert",

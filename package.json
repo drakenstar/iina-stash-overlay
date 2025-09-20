@@ -6,6 +6,7 @@
   "scripts": {
     "serve-overlay": "parcel serve ui/overlay/index.html --dist-dir dist/ui/overlay",
     "build": "rm -rf dist && parcel build .",
+    "watch": "rm -rf dist && parcel watch .",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "author": "",
@@ -35,6 +36,10 @@
       "distDir": "./dist/",
       "source": "src/index.js",
       "isLibrary": false
+    },
+    "preferences": {
+      "distDir": "./dist/ui",
+      "source": "src/preferences.html"
     }
   }
 }
