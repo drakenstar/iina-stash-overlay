@@ -1,0 +1,23 @@
+{
+  "name": "Stash Overlay",
+  "identifier": "com.github.drakenstar.iina-stash-overlay",
+  "version": "0.1.0",
+  "description": "Stash integration overlay for IINA",
+  "author": {
+    "name": "drakenstar",
+    "email": "drakenstar69@gmail.com",
+    "url": "https://github.com/drakenstar/iina-stash-overlay"
+  },
+  "entry": "dist/index.js",
+  "permissions": [
+    "show-osd",
+    "show-alert",
+    "video-overlay",
+    "network-request",
+    "file-system"
+  ],
+  "allowedDomains": [
+    "*"
+  ],
+  "preferenceDefaults": {}
+}
