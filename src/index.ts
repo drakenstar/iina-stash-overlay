@@ -1,20 +1,21 @@
-const { event, overlay, console, menu, http, preferences } = iina;
+// const { event, overlay, console, menu, http, preferences } = iina;
 
-event.on("iina.window-loaded", () => {
-  overlay.loadFile("dist/ui/overlay/index.html");
+iina.event.on("iina.window-loaded", () => {
+  iina.overlay.loadFile("dist/ui/overlay/index.html");
   console.log("window loaded");
 });
 
-event.on("iina.plugin-overlay-loaded", () => {
+iina.event.on("iina.plugin-overlay-loaded", () => {
   console.log("plugin overlay loaded");
 });
 
-event.on("iina.file-loaded", (url) => {
+iina.event.on("iina.file-loaded", (url) => {
   console.log("loaded", url);
-  http
-    .post(`${preferences.get("stash-overlay_endpoint-url")}/graphql`, {
+  iina.http
+    .post(`${iina.preferences.get("stash-overlay_endpoint-url")}/graphql`, {
+      params: {},
       headers: {
-        ApiKey: preferences.get("stash-overlay_api-key"),
+        ApiKey: iina.preferences.get("stash-overlay_api-key"),
         "Content-Type": "application/json",
       },
       data: {
@@ -48,9 +49,12 @@ event.on("iina.file-loaded", (url) => {
       console.log("data loaded");
       response.data.data.findScenes.scenes[0].paths.screenshot = `${
         response.data.data.findScenes.scenes[0].paths.screenshot
-      }&apikey=${preferences.get("stash-overlay_api-key")}`;
-      overlay.postMessage("stashInfo", response.data.data.findScenes.scenes[0]);
-      overlay.show();
+      }&apikey=${iina.preferences.get("stash-overlay_api-key")}`;
+      iina.overlay.postMessage(
+        "stashInfo",
+        response.data.data.findScenes.scenes[0]
+      );
+      iina.overlay.show();
     })
     .catch((err) => {
       console.error(err);

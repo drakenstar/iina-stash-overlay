@@ -2,7 +2,7 @@ import "../shared.scss";
 
 import React from "react";
 import ReactDOM from "react-dom";
-import App from "./app.jsx";
+import App from "./app.js";
 
 document.addEventListener("DOMContentLoaded", () => {
   ReactDOM.render(<App>Hello, world!</App>, document.getElementById("root"));

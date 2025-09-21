@@ -4,7 +4,7 @@ const App = () => {
   const [data, setData] = useState(null);
 
   useEffect(() => {
-    iina.onMessage("stashInfo", setData);
+    window.iina.onMessage("stashInfo", setData);
   });
 
   return (

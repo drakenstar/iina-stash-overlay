@@ -34,7 +34,7 @@
     },
     "entry": {
       "distDir": "./dist/",
-      "source": "src/index.js",
+      "source": "src/index.ts",
       "isLibrary": false
     },
     "preferences": {
