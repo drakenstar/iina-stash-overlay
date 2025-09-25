@@ -16,6 +16,10 @@ function postFile(url: string) {
     postMessage('iina-stash-overlay:setFile', { url });
 }
 
+iina.overlay.onMessage('inna-stash-overlay:webViewError', (payload) => {
+    console.error(payload);
+});
+
 iina.event.on('iina.window-loaded', () => {
     iina.console.log('window loaded');
     iina.overlay.loadFile('dist/ui/overlay/index.html');

@@ -1,5 +1,3 @@
-import { Scene } from '../types';
-
 const QUERY = `
 query($path: String!) {
   findScenes(scene_filter:{path:{value:$path, modifier:INCLUDES}}) {
@@ -7,19 +5,68 @@ query($path: String!) {
       id
       title
       date
-      studio { name }
-      files { path }
-      paths { screenshot preview }
+      studio {
+        id
+        name
+      }
+      tags {
+        id
+        name
+      }
+      details
+      rating100
+      files {
+        path
+      }
+      paths {
+        screenshot
+        preview
+      }
+      performers {
+        id
+        name
+        image_path
+        favorite
+      }
     }
   }
 }
 `;
 
+export interface SceneInfo {
+    id: string;
+    title: string;
+    date: string | null;
+    studio: {
+        id: string;
+        name: string;
+    } | null;
+    tags: {
+        id: string;
+        name: string;
+    }[];
+    details: string;
+    rating100: number | null;
+    files: {
+        path: string;
+    }[];
+    paths: {
+        screenshot: string;
+        preview: string;
+    };
+    performers: {
+        id: string;
+        name: string;
+        image_path: string;
+        favorite: boolean;
+    }[];
+}
+
 export async function fetchSceneByPath(
     endpoint: string,
     apiKey: string,
     fileUrl: string
-): Promise<Scene | null> {
+): Promise<SceneInfo | null> {
     const base = 'file:///Volumes/Media/Library/';
     const path = fileUrl.startsWith(base)
         ? fileUrl.slice(base.length)
@@ -36,17 +83,7 @@ export async function fetchSceneByPath(
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
     const json = await res.json();
-    const scene: Scene | undefined = json?.data?.findScenes?.scenes?.[0];
-    if (!scene) return null;
+    const scene: SceneInfo | undefined = json?.data?.findScenes?.scenes?.[0];
 
-    // TODO unsure if this is the correct place to have this code, possibly we should do it down at the leaves or with
-    // some sort of helper.
-    try {
-        const u = new URL(scene.paths.screenshot, endpoint);
-        u.searchParams.set('apikey', apiKey);
-        scene.paths.screenshot = u.toString();
-    } catch {
-        scene.paths.screenshot = `${scene.paths.screenshot}&apikey=${apiKey}`;
-    }
-    return scene;
+    return scene || null;
 }

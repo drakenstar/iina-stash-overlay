@@ -6,7 +6,8 @@
     "scripts": {
         "serve-overlay": "parcel serve ui/overlay/index.html --dist-dir dist/ui/overlay",
         "build": "rm -rf dist && parcel build .",
-        "watch": "rm -rf dist && parcel watch .",
+        "dev": "rm -rf dist && parcel watch .",
+        "dev:overlay": "parcel ui/overlay/dev.html --port 5173 --open --config .parcelrc.dev",
         "test": "echo \"Error: no test specified\" && exit 1"
     },
     "author": "",
@@ -50,6 +51,6 @@
         "tabWidth": 4,
         "useTabs": false,
         "singleQuote": true,
-        "jsxSingleQuote": true
+        "jsxSingleQuote": false
     }
 }

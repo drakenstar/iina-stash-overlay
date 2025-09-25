@@ -4,10 +4,15 @@ import { SceneContainer } from './SceneContainer';
 
 export function Overlay() {
     const { config, fileUrl } = useIinaBridge();
-    if (!config) return <div>Waiting for config…</div>;
+    // If either the configuration or filelUrl have not been provided, then just don't display anything.
+    if (!config || !fileUrl) {
+        return null;
+    }
     return (
         <ConfigProvider value={config}>
-            <SceneContainer fileUrl={fileUrl} />
+            <div className="overlay">
+                <SceneContainer fileUrl={fileUrl} />
+            </div>
         </ConfigProvider>
     );
 }
