@@ -1,30 +1,12 @@
-import { useCallback } from 'react';
-import { useConfig } from './config/ConfigContext';
 import { SceneInfo } from './data/stashClient';
-
-function useAuthenticatedURL() {
-    const { apiKey } = useConfig();
-
-    return useCallback(
-        (url: string) => {
-            try {
-                const u = new URL(url);
-                u.searchParams.set('apikey', apiKey);
-                return u.toString();
-            } catch {
-                return url;
-            }
-        },
-        [apiKey]
-    );
-}
+import { useAuthenticatedUrl } from './hooks/useAuthenticatedUrl';
 
 type Props = {
     scene: SceneInfo;
 };
 
 export function SceneView({ scene }: Props) {
-    const auth = useAuthenticatedURL();
+    const auth = useAuthenticatedUrl();
 
     return (
         <div className="scene">

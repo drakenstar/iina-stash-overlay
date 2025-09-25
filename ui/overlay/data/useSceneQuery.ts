@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 import { useConfig } from '../config/ConfigContext';
 import { fetchSceneByPath } from '../data/stashClient';
-import { Scene } from '../types';
+import { SceneInfo } from './stashClient';
 
 export function useSceneQuery(fileUrl: string) {
     const { endpoint, apiKey } = useConfig();
-    const [data, setData] = useState<Scene | null>(null);
+    const [data, setData] = useState<SceneInfo | null>(null);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<unknown>(null);
 
