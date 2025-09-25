@@ -56,26 +56,150 @@ body {
     background: none;
 }
 
-.overlay {
-    position: fixed;
-    inset: 0;
-    background: linear-gradient(to right, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0.2));
-
-    .inner {
-        padding: 16px;
-    }
-
-    img {
-        position: absolute;
-        bottom: 0;
-        right: 0;
-        width: 30%;
-        height: auto;
-    }
-}
-
 @media (prefers-color-scheme: dark) {
     body {
         color: #dadada;
+    }
+}
+
+/* overlay root already fills the stage (position:absolute; inset:0) */
+.scene {
+    position: absolute;
+    inset: 0;
+    padding: clamp(16px, 4vmin, 40px);
+    display: grid;
+    // grid-template-columns: minmax(260px, 38vmin) 1fr;
+    grid-template-columns: clamp(340px, 44vmin, 760px) minmax(0, 1fr);
+    gap: clamp(16px, 3vmin, 40px);
+    color: #fff;
+    pointer-events: none; /* don’t block player controls */
+}
+
+/* subtle background scrim + blur to keep text readable on busy frames */
+.scene::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+            180deg,
+            rgba(0, 0, 0, 0.55),
+            rgba(0, 0, 0, 0.25) 40%,
+            transparent 70%
+        ),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.65) 0%, transparent 55%);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    z-index: 0;
+}
+.scene > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* left column: cover + portrait */
+.media {
+    display: grid;
+    gap: clamp(12px, 2vmin, 20px);
+    align-content: center;
+}
+
+.cover,
+.portrait {
+    background: #111;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+}
+
+.portrait {
+    aspect-ratio: 2 / 3;
+}
+
+.performers {
+    display: flex;
+    justify-content: flex-end;
+    gap: clamp(12px, 2vmin, 20px);
+
+    .performer {
+        width: 10vmin;
+    }
+
+    .performer-name {
+        font-weight: bold;
+        text-align: center;
+        margin-top: 10px;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+}
+
+/* right column: details */
+.scene-details {
+    min-width: 0;
+    align-self: center;
+}
+.scene-details h1 {
+    margin: 0 0 8px;
+    font-size: clamp(20px, 4vmin, 40px);
+    line-height: 1.15;
+    letter-spacing: 0.2px;
+}
+.meta {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 12px;
+    font-size: clamp(12px, 1.6vmin, 14px);
+    opacity: 0.9;
+}
+.meta .sep {
+    opacity: 0.6;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+.tag {
+    font-size: clamp(11px, 1.4vmin, 13px);
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.details {
+    max-width: 68ch;
+    font-size: clamp(13px, 1.8vmin, 16px);
+    opacity: 0.95;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 5; /* clamp the blurb */
+    overflow: hidden;
+}
+
+/* responsive: stack on narrow screens */
+@media (max-width: 900px) {
+    .scene {
+        grid-template-columns: 1fr;
+        gap: clamp(12px, 3vmin, 20px);
+        align-content: start;
+    }
+    .media {
+        grid-template-columns: 1fr 1fr;
+        grid-auto-rows: 1fr;
+    }
+    .scene-details {
+        align-self: start;
     }
 }
