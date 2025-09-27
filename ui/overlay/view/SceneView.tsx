@@ -1,6 +1,10 @@
+import { useMemo } from 'react';
+import { Clapperboard } from 'lucide-react';
+
 import { SceneInfo } from '../data/stashClient';
 import { useAuthenticatedUrl } from '../hooks/useAuthenticatedUrl';
 import { PerformersView } from './PerformersView';
+import { Meta, MetaItem } from './Meta';
 
 import './SceneView.scss';
 
@@ -10,6 +14,28 @@ type Props = {
 
 export function SceneView({ scene }: Props) {
     const auth = useAuthenticatedUrl();
+
+    const metaItems = useMemo<MetaItem[]>(() => {
+        const items: MetaItem[] = [];
+        if (scene.date) {
+            items.push({
+                key: 'date',
+                text: new Date(scene.date).toLocaleDateString('en-US', {
+                    month: 'short',
+                    day: 'numeric',
+                    year: 'numeric',
+                }),
+            });
+        }
+        if (scene.studio) {
+            items.push({
+                key: 'studio',
+                text: scene.studio.name,
+                icon: Clapperboard,
+            });
+        }
+        return items;
+    }, [scene]);
 
     return (
         <div className="scene">
@@ -22,15 +48,7 @@ export function SceneView({ scene }: Props) {
 
             <div className="scene-details">
                 <h1 id={scene.id}>{scene.title}</h1>
-                <div className="meta">
-                    {scene.studio?.name && (
-                        <span className="studio">{scene.studio.name}</span>
-                    )}
-                    {scene.studio?.name && scene.date && (
-                        <span className="sep">•</span>
-                    )}
-                    {scene.date && <span className="date">{scene.date}</span>}
-                </div>
+                <Meta items={metaItems} />
 
                 {!!scene.tags?.length && (
                     <div className="tags">

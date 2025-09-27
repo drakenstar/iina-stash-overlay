@@ -7,7 +7,6 @@
     grid-template-columns: clamp(200px, 40cqw, 900px) minmax(0, 1fr);
     gap: var(--space-3);
     color: #fff;
-    pointer-events: none; /* don’t block player controls */
 }
 
 /* subtle background scrim + blur to keep text readable on busy frames */
@@ -31,10 +30,9 @@
     z-index: 1;
 }
 
-/* left column: cover + portrait */
 .media {
     display: grid;
-    gap: var(--space-3);
+    gap: var(--space-2);
     align-content: center;
 }
 
@@ -53,7 +51,6 @@
     }
 }
 
-/* right column: details */
 .scene-details {
     min-width: 0;
     max-width: 68ch;
@@ -65,18 +62,6 @@
     letter-spacing: 0.2px;
     line-height: 1;
     margin-bottom: var(--space-2);
-}
-
-.meta {
-    display: flex;
-    gap: var(--space-1);
-    align-items: center;
-    margin-bottom: var(--space-2);
-    opacity: 0.9;
-}
-
-.meta .sep {
-    opacity: 0.5;
 }
 
 .tags {

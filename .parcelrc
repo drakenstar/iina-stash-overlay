@@ -1,8 +1,8 @@
 {
-  "extends": "@parcel/config-default",
-  "optimizers": {
-    "*.html": [
-      "parcel-optimizer-webview"
-    ]
-  }
+    "extends": "@parcel/config-default",
+    "optimizers": {
+        "*.html": [
+            "./parcel/strip-module-optimizer.js"
+        ]
+    }
 }

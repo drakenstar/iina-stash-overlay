@@ -19,10 +19,10 @@
     );
 
     .performer {
-        width: 10vmin;
+        width: 9cqw;
 
         .portrait {
-            aspect-ratio: 2 / 3;
+            aspect-ratio: 3 / 4;
         }
     }
 
@@ -30,7 +30,7 @@
         font-weight: bold;
         text-align: center;
         margin-top: var(--space-1);
-        font-size: 1rem;
+        font-size: 0.8rem;
         overflow: hidden;
         white-space: nowrap;
         text-overflow: ellipsis;

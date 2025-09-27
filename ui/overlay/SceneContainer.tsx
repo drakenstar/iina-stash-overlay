@@ -39,11 +39,11 @@ export function SceneContainer({ fileUrl, showMs = 5000 }: Props) {
             if (controller.signal.aborted) return;
 
             setVisible(true);
-            // const t = setTimeout(() => setVisible(false), showMs);
-            // const cleanup = () => clearTimeout(t);
-            // controller.signal.addEventListener('abort', cleanup, {
-            //     once: true,
-            // });
+            const t = setTimeout(() => setVisible(false), showMs);
+            const cleanup = () => clearTimeout(t);
+            controller.signal.addEventListener('abort', cleanup, {
+                once: true,
+            });
         })();
 
         return () => controller.abort();

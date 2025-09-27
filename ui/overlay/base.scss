@@ -17,7 +17,7 @@ body {
 
     --space-1: 0.5rem;
     --space-2: 1rem;
-    --space-3: 2rem;
+    --space-3: 1.5rem;
 }
 
 *,
@@ -66,9 +66,12 @@ body {
 .overlay-fade {
     opacity: 0;
     transition: opacity 320ms ease;
-    pointer-events: none;
 }
 
 .overlay-fade.is-visible {
     opacity: 1;
+}
+
+.lucide {
+    display: inline;
 }

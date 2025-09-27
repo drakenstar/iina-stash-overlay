@@ -1,0 +1,25 @@
+.meta {
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+    margin-bottom: var(--space-2);
+    opacity: 0.8;
+
+    .meta__item {
+        display: inline-flex;
+        align-items: baseline;
+        gap: var(--space-1);
+    }
+
+    .sep {
+        opacity: 0.5;
+    }
+
+    .lucide {
+        width: 1em;
+        height: 1em;
+        flex: none;
+        color: currentColor;
+        translate: 0 0.1em;
+    }
+}
