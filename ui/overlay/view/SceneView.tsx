@@ -1,5 +1,8 @@
-import { SceneInfo } from './data/stashClient';
-import { useAuthenticatedUrl } from './hooks/useAuthenticatedUrl';
+import { SceneInfo } from '../data/stashClient';
+import { useAuthenticatedUrl } from '../hooks/useAuthenticatedUrl';
+import { PerformersView } from './PerformersView';
+
+import './SceneView.scss';
 
 type Props = {
     scene: SceneInfo;
@@ -14,21 +17,7 @@ export function SceneView({ scene }: Props) {
                 <div className="cover">
                     <img src={auth(scene.paths.screenshot)} alt="" />
                 </div>
-                <div className="performers">
-                    {scene.performers.map((performer) => (
-                        <div className="performer" key={performer.id}>
-                            <div className="portrait">
-                                <img
-                                    src={auth(performer.image_path)}
-                                    alt={performer.name}
-                                />
-                            </div>
-                            <div className="performer-name">
-                                {performer.name}
-                            </div>
-                        </div>
-                    ))}
-                </div>
+                <PerformersView performers={scene.performers} />
             </div>
 
             <div className="scene-details">

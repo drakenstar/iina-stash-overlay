@@ -3,7 +3,7 @@ import React from 'react';
 import { useSceneQuery } from './data/useSceneQuery';
 import { useConfig } from './config/ConfigContext';
 import { preloadImages } from './data/preloadImages';
-import { SceneView } from './SceneView';
+import { SceneView } from './view/SceneView';
 import { useAuthenticatedUrl } from './hooks/useAuthenticatedUrl';
 
 type Props = {
@@ -11,7 +11,7 @@ type Props = {
     showMs?: number;
 };
 
-export function OverlayOrchestrator({ fileUrl, showMs = 5000 }: Props) {
+export function SceneContainer({ fileUrl, showMs = 5000 }: Props) {
     const { data: scene } = useSceneQuery(fileUrl);
     const auth = useAuthenticatedUrl();
     const [visible, setVisible] = React.useState(false);
@@ -20,7 +20,6 @@ export function OverlayOrchestrator({ fileUrl, showMs = 5000 }: Props) {
         setVisible(false);
     }, [fileUrl]);
 
-    // fetch -> preload imgs -> show -> hide after N ms
     React.useEffect(() => {
         if (!scene || !fileUrl) return;
 
@@ -40,11 +39,11 @@ export function OverlayOrchestrator({ fileUrl, showMs = 5000 }: Props) {
             if (controller.signal.aborted) return;
 
             setVisible(true);
-            const t = setTimeout(() => setVisible(false), showMs);
-            const cleanup = () => clearTimeout(t);
-            controller.signal.addEventListener('abort', cleanup, {
-                once: true,
-            });
+            // const t = setTimeout(() => setVisible(false), showMs);
+            // const cleanup = () => clearTimeout(t);
+            // controller.signal.addEventListener('abort', cleanup, {
+            //     once: true,
+            // });
         })();
 
         return () => controller.abort();

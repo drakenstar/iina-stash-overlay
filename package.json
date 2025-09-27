@@ -27,7 +27,7 @@
         "react": "^19.1.0",
         "react-dom": "^19.1.0"
     },
-    "browserslist": "safari >= 9",
+    "browserslist": "safari >= 16.4",
     "entry": "src/index.js",
     "targets": {
         "main": false,

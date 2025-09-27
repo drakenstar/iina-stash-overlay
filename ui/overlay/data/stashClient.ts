@@ -27,6 +27,7 @@ query($path: String!) {
         name
         image_path
         favorite
+        scene_count
       }
     }
   }
@@ -59,6 +60,7 @@ export interface SceneInfo {
         name: string;
         image_path: string;
         favorite: boolean;
+        scene_count: number;
     }[];
 }
 

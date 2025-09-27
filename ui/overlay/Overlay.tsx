@@ -1,6 +1,6 @@
 import { Provider as ConfigProvider } from './config/ConfigContext';
 import { useIinaBridge } from './bridge/useIinaBridge';
-import { OverlayOrchestrator } from './OverlayOrchestrator';
+import { SceneContainer } from './SceneContainer';
 
 export function Overlay() {
     const { config, fileUrl } = useIinaBridge();
@@ -11,7 +11,7 @@ export function Overlay() {
     return (
         <ConfigProvider value={config}>
             <div className="overlay">
-                <OverlayOrchestrator fileUrl={fileUrl} />
+                <SceneContainer fileUrl={fileUrl} />
             </div>
         </ConfigProvider>
     );

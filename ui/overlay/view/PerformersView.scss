@@ -1,0 +1,38 @@
+.performers {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-2);
+    overflow: hidden;
+    flex-wrap: nowrap;
+    --fade: 6vmin;
+
+    // Fade out mask to the right
+    -webkit-mask-image: linear-gradient(
+        to left,
+        rgba(0, 0, 0, 1) calc(100% - var(--fade)),
+        rgba(0, 0, 0, 0) 100%
+    );
+    mask-image: linear-gradient(
+        to left,
+        rgba(0, 0, 0, 1) calc(100% - var(--fade)),
+        rgba(0, 0, 0, 0) 100%
+    );
+
+    .performer {
+        width: 10vmin;
+
+        .portrait {
+            aspect-ratio: 2 / 3;
+        }
+    }
+
+    .performer-name {
+        font-weight: bold;
+        text-align: center;
+        margin-top: var(--space-1);
+        font-size: 1rem;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+}
