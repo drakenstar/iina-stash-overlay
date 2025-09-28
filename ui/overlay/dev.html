@@ -16,13 +16,12 @@
                 position: relative;
                 aspect-ratio: 16 / 9;
 
-                /* width: clamp(640px, 80vw, 1280px); */
                 width: min(90vw, calc(90vh * (16 / 9)));
 
-                background: #000; /* letterbox bars when video is narrower */
-                border-radius: 8px; /* optional: window vibe */
-                box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6); /* optional */
-                overflow: hidden; /* clean edges for overlay */
+                background: #000;
+                border-radius: 8px;
+                box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+                overflow: hidden;
             }
 
             #player {
@@ -30,7 +29,7 @@
                 inset: 0;
                 width: 100%;
                 height: 100%;
-                object-fit: contain; /* no cropping; use 'cover' if you want edge-to-edge */
+                object-fit: contain;
             }
 
             .overlay {

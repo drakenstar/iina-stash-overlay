@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useConfig } from '../config/ConfigContext';
+import { useConfig } from './ExternalState';
 import { fetchSceneByPath } from '../data/stashClient';
 import { SceneInfo } from './stashClient';
 

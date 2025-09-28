@@ -8,7 +8,7 @@
         "build": "rm -rf dist && parcel build .",
         "dev": "rm -rf dist && parcel watch .",
         "dev:overlay": "parcel ui/overlay/dev.html --port 5173 --open --config .parcelrc.dev",
-        "test": "echo \"Error: no test specified\" && exit 1"
+        "test": "vitest"
     },
     "author": "",
     "license": "ISC",
@@ -19,7 +19,8 @@
         "iina-plugin-definition": "^0.0.7",
         "prettier": "^2.8.8",
         "process": "^0.11.10",
-        "typescript": "^5.9.2"
+        "typescript": "^5.9.2",
+        "vitest": "^3.2.4"
     },
     "dependencies": {
         "lucide-react": "^0.544.0",

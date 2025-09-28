@@ -1,7 +1,6 @@
 // ui/OverlayOrchestrator.tsx
 import React from 'react';
 import { useSceneQuery } from './data/useSceneQuery';
-import { useConfig } from './config/ConfigContext';
 import { preloadImages } from './data/preloadImages';
 import { SceneView } from './view/SceneView';
 import { useAuthenticatedUrl } from './hooks/useAuthenticatedUrl';

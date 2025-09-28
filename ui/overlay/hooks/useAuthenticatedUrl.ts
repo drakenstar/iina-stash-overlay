@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { useConfig } from '../config/ConfigContext';
+import { useConfig } from '../data/ExternalState';
 
 export function useAuthenticatedUrl() {
     const { apiKey } = useConfig();
